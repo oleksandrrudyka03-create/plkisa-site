@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLkisaBot: польский в Telegram, бесплатно</title>
+<meta name="description" content="Бесплатный Telegram-бот для изучения польского на русском: 70 уроков от A1 до C1, тест уровня, карточки, упражнения с проверкой и разговор голосом.">
+<meta name="theme-color" content="#1a2039">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="PLkisaBot">
+<meta property="og:title" content="Киса, давай польский учи. PLkisaBot">
+<meta property="og:description" content="Бесплатный бот в Telegram: польский с нуля до C1, объяснения по-русски, разговор текстом и голосом.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PLkisaBot, бесплатный бот для изучения польского в Telegram">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Киса, давай польский учи. PLkisaBot">
+<meta name="twitter:description" content="Бесплатный бот в Telegram: польский с нуля до C1, объяснения по-русски, разговор текстом и голосом.">
+<meta name="twitter:image" content="og.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231a2039'/%3E%3Crect x='10' y='14' width='44' height='8' fill='%23f9a3c0'/%3E%3Crect x='10' y='30' width='30' height='8' fill='%23f9a3c0'/%3E%3Crect x='10' y='46' width='20' height='8' fill='%23f9a3c0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- 1. Первый экран: карточка урока и настоящие листы уроков, которые рисует бот -->
+<header class="hero" id="top">
+  <div class="hero__card on-paper">
+    <div class="band" aria-hidden="true">
+      <span class="is-done" style="--i:0"></span><span class="is-done" style="--i:1"></span><span class="is-done" style="--i:2"></span><span class="is-done" style="--i:3"></span><span class="is-done" style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span><span style="--i:11"></span><span style="--i:12"></span><span style="--i:13"></span><span style="--i:14"></span>
+    </div>
+    <div class="hero__body">
+      <p class="wordmark" data-rise style="--i:0">PLkisaBot</p>
+      <h1><span class="line"><span style="--i:0">Киса, давай</span></span><span class="line"><span style="--i:1">польский учи</span></span></h1>
+      <p class="hero__lead" data-rise style="--i:3">Бесплатный бот в&nbsp;Telegram: польский с&nbsp;нуля до&nbsp;C1, объяснения по-русски, разговор текстом и&nbsp;голосом.</p>
+      <a class="button hero__cta" data-rise style="--i:4" href="https://t.me/czarnakisabot">Открыть в&nbsp;Telegram</a>
+      <p class="hero__note" data-rise style="--i:5">@czarnakisabot. Нужен только Telegram.</p>
+    </div>
+    <nav class="hero__links" aria-label="Разделы">
+      <a href="#day">Как это работает</a>
+      <a href="#program">Программа</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+  </div>
+  <figure class="sheets" aria-label="Листы уроков, которые присылает бот">
+    <img class="is-on" src="assets/sheet-a1-05.png" width="1080" height="1418" fetchpriority="high" decoding="async" alt="Лист урока A1-05 «Моя семья»: слова rodzina, mieć, brat, mieszkać с родом, произношением русскими буквами, синонимами и спряжением.">
+    <img src="assets/sheet-a1-08.png" width="1080" height="1724" decoding="async" alt="Лист урока A1-08 «В магазине»: sklep, kupować, chleb, kawa, reszta, płacić.">
+    <img src="assets/sheet-b1-14.png" width="1080" height="1646" decoding="async" alt="Лист урока B1-14 «Жизнь в Польше»: urząd, wniosek, złożyć, karta pobytu, konto, umowa najmu.">
+    <figcaption>Такие листы бот рисует к каждому уроку</figcaption>
+  </figure>
+</header>
+
+<main>
+
+<!-- 2. Боль: польский похож на русский, но подводит -->
+<section class="intro wrap" aria-labelledby="intro-h">
+  <div class="grid intro__top">
+    <h2 id="intro-h" data-reveal>Похоже, но&nbsp;не то</h2>
+    <p class="intro__note" data-reveal style="--i:1">Половина польских слов звучит знакомо, и&nbsp;как раз они подводят: в&nbsp;магазине, в&nbsp;urzędzie, на&nbsp;работе.</p>
+  </div>
+  <dl class="facts">
+    <div class="fact" data-reveal style="--i:0"><dt lang="pl">uroda</dt><dd>красота, а не уродство</dd></div>
+    <div class="fact" data-reveal style="--i:1"><dt lang="pl">sklep</dt><dd>магазин, а не склеп</dd></div>
+    <div class="fact" data-reveal style="--i:2"><dt lang="pl">dywan</dt><dd>ковёр, а не диван</dd></div>
+    <div class="fact" data-reveal style="--i:3"><dt lang="pl">owoce</dt><dd>фрукты, а не овощи</dd></div>
+  </dl>
+  <div class="grid">
+    <p class="intro__aside" data-reveal>Бот объясняет по-русски и&nbsp;всё сравнивает с&nbsp;русским: похожие слова, ложных друзей, падежи. Произношение пишет русскими буквами: rz читается как «ж», ł&nbsp;как «у», ą&nbsp;как «он».</p>
+    <figure class="intro__photo">
+      <div class="shutter" data-reveal><img src="assets/dawny-sklep-z-odzieza-w-niwiskach-szyld.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="Старая бирюзовая вывеска с надписью SKLEP над дверью сельского магазина, на крыше снег."></div>
+      <figcaption class="caption">Sklep значит «магазин». Вывеска старого магазина в&nbsp;Нивисках.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 3. Живой тест: настоящие вопросы из теста уровня в боте -->
+<section class="test on-paper" id="test" aria-labelledby="test-h">
+  <div class="test__plate">
+    <div class="plate" data-reveal>
+      <div class="tg" data-ui aria-live="polite">
+        <div class="tg-out">/start<span class="tg-time">17:01</span></div>
+        <div class="tg-msg">Cześć, Киса! 👋 Я помогу выучить польский: слова, карточки, упражнения и разговор.<span class="tg-time">17:01</span></div><!-- taste-skill-ignore: приветствие бота дословно -->
+        <div class="tg-msg">
+          <b>🧭 Тест уровня</b><br><!-- taste-skill-ignore: так пишет сам бот -->
+          <span class="nw"><span class="bar" id="t-bar">▰▰▰▱▱▱▱▱▱▱</span> <span id="t-count">вопрос 1 из 4</span></span>
+          <blockquote id="t-q">Что значит «Jak się nazywasz?»</blockquote>
+          <span class="tg-time">17:02</span>
+        </div>
+        <div class="tg-kb" id="t-kb">
+          <button type="button" data-o="0">Как тебя зовут?</button>
+          <button type="button" data-o="1">Как у тебя дела?</button>
+          <button type="button" data-o="2">Где ты живёшь?</button>
+          <button type="button" data-o="3">Сколько тебе лет?</button>
+          <button type="button" class="wide" data-o="-1">🤷 Не знаю</button><!-- taste-skill-ignore: кнопка бота -->
+        </div>
+        <div class="tg-msg tg-reply" id="t-reply"></div>
+      </div>
+    </div>
+  </div>
+  <div class="test__text">
+    <div class="levels" role="tablist" aria-label="Уровень вопроса">
+      <button type="button" role="tab" aria-selected="true" data-q="0">A1</button>
+      <button type="button" role="tab" aria-selected="false" data-q="1">A2</button>
+      <button type="button" role="tab" aria-selected="false" data-q="2">B1</button>
+      <button type="button" role="tab" aria-selected="false" data-q="3">B2</button>
+    </div>
+    <div>
+      <h2 id="test-h" data-reveal>Четыре вопроса из&nbsp;теста</h2>
+      <p class="test__desc" data-reveal style="--i:1">Это настоящие вопросы из&nbsp;теста уровня в&nbsp;боте, по&nbsp;одному на&nbsp;уровень. В&nbsp;боте их&nbsp;16, по&nbsp;четыре на&nbsp;каждый уровень от&nbsp;A1 до&nbsp;B2. На&nbsp;весь тест уходит 2–3 минуты, и&nbsp;бот сам выберет, с&nbsp;какого урока начать.</p>
+      <p class="test__score" id="t-score"></p>
+      <noscript><p>Ответы: «Как тебя зовут?», «Warszawie», «красота», «растеряться и не знать, что сказать».</p></noscript>
+    </div>
+    <div class="cells">
+      <a class="cell cell--ink" href="https://t.me/czarnakisabot">Открыть в&nbsp;Telegram</a>
+      <button type="button" class="cell cell--tone" id="t-next">Следующий вопрос</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Как это работает: день с ботом, напечатанный как чек -->
+<section class="day wrap grid" id="day" aria-labelledby="day-h">
+  <div class="day__intro">
+    <h2 id="day-h" data-reveal>Твой день с&nbsp;ботом</h2>
+    <p data-reveal style="--i:1">Один раз проходишь тест или выбираешь уровень сам. Дальше бот ведёт: урок дня, слова для повторения в&nbsp;течение дня и&nbsp;напоминание вечером. С&nbsp;22:00 до&nbsp;7:00 он молчит.</p>
+    <div class="notice" data-reveal style="--i:2">
+      <div class="tg-push" data-ui>
+        <span class="tg-push__ava" aria-hidden="true">PL</span>
+        <div>
+          <div class="tg-push__name">PLkisaBot</div>
+          <div class="tg-push__text">Киса, давай польский учи, целую ❤️</div><!-- taste-skill-ignore: настоящее напоминание бота -->
+        </div>
+        <span class="tg-push__time">17:00</span>
+      </div>
+    </div>
+    <figure class="day__video">
+      <div class="shutter" data-reveal style="--i:3">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/tram-in-warsaw-pesa-120n-on-line-poster.jpg" width="854" height="480" aria-hidden="true"><source src="assets/tram-in-warsaw-pesa-120n-on-line.webm" type="video/webm"></video>
+      </div>
+      <figcaption class="caption">Трамвай 15-й линии в&nbsp;Варшаве. Слова для повторения короткие: их&nbsp;удобно проговорить по&nbsp;дороге.</figcaption>
+    </figure>
+  </div>
+
+  <div class="slip" data-reveal style="--i:1">
+    <table>
+      <caption class="sr-only">Расписание дня с ботом</caption>
+      <tbody>
+        <tr><th scope="rowgroup" colspan="3">Один раз</th></tr>
+        <tr><td class="what">Тест уровня, 16 вопросов</td><td class="dots"></td><td class="val">2–3 мин</td></tr>
+        <tr><td class="what">Или выбери уровень сам</td><td class="dots"></td><td class="val">A1–C1</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" colspan="3">Каждый день</th></tr>
+        <tr><td class="what">Урок дня</td><td class="dots"></td><td class="val">+30 XP</td><td class="desc">правило, слова, диалог и задания</td></tr>
+        <tr><td class="what">Слова урока для повторения</td><td class="dots"></td><td class="val">9, 12, 15, 18, 21</td></tr>
+        <tr><td class="what">Напоминание про урок</td><td class="dots"></td><td class="val">17:00</td><td class="desc">«Киса, давай польский учи, целую»</td></tr>
+        <tr><td class="what">Тишина, бот не пишет</td><td class="dots"></td><td class="val">22:00–7:00</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" colspan="3">Потом</th></tr>
+        <tr><td class="what">Карточки возвращаются</td><td class="dots"></td><td class="val">1→35 дней</td><td class="desc">что помнишь, вернётся позже, что забыл, скоро</td></tr>
+        <tr><td class="what">Ошибки возвращаются</td><td class="dots"></td><td class="val">+10 XP</td><td class="desc">пока не решишь задание верно</td></tr>
+                <tr class="total"><td class="what">Цель дня</td><td class="dots"></td><td class="val">50 XP</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 5. Программа: 70 уроков по уровням -->
+<section class="program wrap" id="program" aria-labelledby="program-h">
+  <div class="program__head">
+    <h2 id="program-h" data-reveal><span class="soft">70 уроков</span>от A1 до&nbsp;C1</h2>
+    <a class="button button--pink" href="https://t.me/czarnakisabot" data-reveal style="--i:1">Открыть в&nbsp;Telegram</a>
+  </div>
+  <div class="agenda" data-agenda>
+    <div class="tabs" role="tablist" aria-label="Уровни">
+      <button type="button" class="tab" role="tab" id="tab-A1" aria-controls="lvl-A1" aria-selected="true"><b>A1</b><span>с нуля</span></button>
+      <button type="button" class="tab" role="tab" id="tab-A2" aria-controls="lvl-A2" aria-selected="false"><b>A2</b><span>базовый</span></button>
+      <button type="button" class="tab" role="tab" id="tab-B1" aria-controls="lvl-B1" aria-selected="false"><b>B1</b><span>средний</span></button>
+      <button type="button" class="tab" role="tab" id="tab-B2" aria-controls="lvl-B2" aria-selected="false"><b>B2</b><span>выше среднего</span></button>
+      <button type="button" class="tab" role="tab" id="tab-C1" aria-controls="lvl-C1" aria-selected="false"><b>C1</b><span>продвинутый</span></button>
+    </div>
+    <div class="levels-wrap">
+      <div class="level" id="lvl-A1" role="tabpanel" aria-labelledby="tab-A1">
+        <h3 class="level__name">A1, с нуля</h3>
+        <ol class="bands">
+          <li class="lesson" data-row style="--r:0"><span class="lesson__id">A1-01</span><span><span class="lesson__title">Алфавит и произношение</span><span class="lesson__note">польский алфавит, носовые ą и ę, шипящие sz/cz/rz/ż, мягкие ś/ć/ź/ń, ударение на предпоследний слог</span></span><span class="lesson__topic">приветствия и прощания</span></li>
+          <li class="lesson" data-row style="--r:1"><span class="lesson__id">A1-02</span><span><span class="lesson__title">Знакомство</span><span class="lesson__note">глагол być в настоящем времени (jestem, jesteś…), личные местоимения</span></span><span class="lesson__topic">имя, страна, национальность</span></li>
+          <li class="lesson" data-row style="--r:2"><span class="lesson__id">A1-03</span><span><span class="lesson__title">Что это?</span><span class="lesson__note">род существительных (m, ż, n) по окончанию, конструкция to jest</span></span><span class="lesson__topic">предметы вокруг</span></li>
+          <li class="lesson" data-row style="--r:3"><span class="lesson__id">A1-04</span><span><span class="lesson__title">Числа</span><span class="lesson__note">числительные 0–100, вопрос ile?</span></span><span class="lesson__topic">возраст, телефон, цены</span></li>
+          <li class="lesson" data-row style="--r:4"><span class="lesson__id">A1-05</span><span><span class="lesson__title">Моя семья</span><span class="lesson__note">глагол mieć, отрицание nie, притяжательные mój/moja/moje</span></span><span class="lesson__topic">семья</span></li>
+          <li class="lesson" data-row style="--r:5"><span class="lesson__id">A1-06</span><span><span class="lesson__title">Что ты делаешь?</span><span class="lesson__note">три типа спряжения в настоящем времени: -ę/-esz, -ę/-isz, -m/-sz</span></span><span class="lesson__topic">повседневные дела</span></li>
+          <li class="lesson" data-row style="--r:6"><span class="lesson__id">A1-07</span><span><span class="lesson__title">Какой? Какая?</span><span class="lesson__note">прилагательные: согласование с существительным по роду</span></span><span class="lesson__topic">внешность и характер, описание вещей</span></li>
+          <li class="lesson" data-row style="--r:7"><span class="lesson__id">A1-08</span><span><span class="lesson__title">В магазине</span><span class="lesson__note">винительный падеж (biernik) единственного числа: kupuję kawę</span></span><span class="lesson__topic">еда и покупки</span></li>
+          <li class="lesson" data-row style="--r:8"><span class="lesson__id">A1-09</span><span><span class="lesson__title">Вопросы</span><span class="lesson__note">вопросительные слова: co, kto, gdzie, kiedy, jak, dlaczego, czy</span></span><span class="lesson__topic">город и места</span></li>
+          <li class="lesson" data-row style="--r:9"><span class="lesson__id">A1-10</span><span><span class="lesson__title">Где я?</span><span class="lesson__note">предложный падеж (miejscownik) после w и na: w domu, na poczcie</span></span><span class="lesson__topic">дом и квартира</span></li>
+          <li class="lesson" data-row style="--r:10"><span class="lesson__id">A1-11</span><span><span class="lesson__title">Который час?</span><span class="lesson__note">время, дни недели, части дня, предлог o + время</span></span><span class="lesson__topic">распорядок дня</span></li>
+          <li class="lesson" data-row style="--r:11"><span class="lesson__id">A1-12</span><span><span class="lesson__title">Куда идём?</span><span class="lesson__note">глаголы движения iść и jechać, предлог do + родительный падеж</span></span><span class="lesson__topic">транспорт</span></li>
+          <li class="lesson" data-row style="--r:12"><span class="lesson__id">A1-13</span><span><span class="lesson__title">Нет и сколько</span><span class="lesson__note">родительный падеж (dopełniacz) после отрицания и слов количества: nie ma mleka, dużo czasu</span></span><span class="lesson__topic">продукты и количество</span></li>
+          <li class="lesson" data-row style="--r:13"><span class="lesson__id">A1-14</span><span><span class="lesson__title">Люблю и хочу</span><span class="lesson__note">lubić, chcieć, móc, musieć + инфинитив</span></span><span class="lesson__topic">хобби и свободное время</span></li>
+          <li class="lesson" data-row style="--r:14"><span class="lesson__id">A1-15</span><span><span class="lesson__title">Повторение A1</span><span class="lesson__note">повторение уровня A1: być, mieć, падежи biernik, miejscownik, dopełniacz</span></span><span class="lesson__topic">кафе и ресторан</span></li>
+        </ol>
+      </div>
+      <div class="level" id="lvl-A2" role="tabpanel" aria-labelledby="tab-A2">
+        <h3 class="level__name">A2, базовый</h3>
+        <ol class="bands">
+          <li class="lesson" data-row style="--r:0"><span class="lesson__id">A2-01</span><span><span class="lesson__title">Что было вчера</span><span class="lesson__note">прошедшее время (czas przeszły): byłem/byłam, robiłem/robiłam</span></span><span class="lesson__topic">вчерашний день</span></li>
+          <li class="lesson" data-row style="--r:1"><span class="lesson__id">A2-02</span><span><span class="lesson__title">Сделал или делал?</span><span class="lesson__note">вид глагола: несовершенный и совершенный (robić/zrobić, pisać/napisać)</span></span><span class="lesson__topic">дела и результаты</span></li>
+          <li class="lesson" data-row style="--r:2"><span class="lesson__id">A2-03</span><span><span class="lesson__title">Планы</span><span class="lesson__note">будущее время: będę + инфинитив, будущее совершенного вида</span></span><span class="lesson__topic">планы на выходные и отпуск</span></li>
+          <li class="lesson" data-row style="--r:3"><span class="lesson__id">A2-04</span><span><span class="lesson__title">С кем и кем</span><span class="lesson__note">творительный падеж (narzędnik): z kim?, jestem lekarzem</span></span><span class="lesson__topic">профессии</span></li>
+          <li class="lesson" data-row style="--r:4"><span class="lesson__id">A2-05</span><span><span class="lesson__title">Кому?</span><span class="lesson__note">дательный падеж (celownik): dać komuś, podoba mi się</span></span><span class="lesson__topic">подарки и помощь</span></li>
+          <li class="lesson" data-row style="--r:5"><span class="lesson__id">A2-06</span><span><span class="lesson__title">Меня, его, ей</span><span class="lesson__note">личные местоимения в падежах: mnie, cię, go, ją, jej, mu</span></span><span class="lesson__topic">общение с друзьями</span></li>
+          <li class="lesson" data-row style="--r:6"><span class="lesson__id">A2-07</span><span><span class="lesson__title">Больше и лучше</span><span class="lesson__note">степени сравнения прилагательных и наречий: większy, najlepszy, bardziej</span></span><span class="lesson__topic">погода и сравнение городов</span></li>
+          <li class="lesson" data-row style="--r:7"><span class="lesson__id">A2-08</span><span><span class="lesson__title">Сделай!</span><span class="lesson__note">повелительное наклонение (tryb rozkazujący): zrób, chodź, proszę + инфинитив</span></span><span class="lesson__topic">инструкции и рецепты</span></li>
+          <li class="lesson" data-row style="--r:8"><span class="lesson__id">A2-09</span><span><span class="lesson__title">Się</span><span class="lesson__note">возвратные глаголы с się: myć się, nazywać się, uczyć się</span></span><span class="lesson__topic">утро и самочувствие</span></li>
+          <li class="lesson" data-row style="--r:9"><span class="lesson__id">A2-10</span><span><span class="lesson__title">Они и оне</span><span class="lesson__note">множественное число существительных и прилагательных, мужско-личная форма (oni/one)</span></span><span class="lesson__topic">люди вокруг</span></li>
+          <li class="lesson" data-row style="--r:10"><span class="lesson__id">A2-11</span><span><span class="lesson__title">Как часто?</span><span class="lesson__note">наречия частоты: zawsze, często, czasami, rzadko, nigdy (с двойным отрицанием)</span></span><span class="lesson__topic">привычки</span></li>
+          <li class="lesson" data-row style="--r:11"><span class="lesson__id">A2-12</span><span><span class="lesson__title">Как пройти?</span><span class="lesson__note">предлоги места и направления: na, w, do, przy, obok, naprzeciwko, za</span></span><span class="lesson__topic">ориентирование в городе</span></li>
+          <li class="lesson" data-row style="--r:12"><span class="lesson__id">A2-13</span><span><span class="lesson__title">Пан и Пани</span><span class="lesson__note">вежливое обращение Pan/Pani с глаголом в 3-м лице, звательный падеж (wołacz)</span></span><span class="lesson__topic">официальное общение</span></li>
+          <li class="lesson" data-row style="--r:13"><span class="lesson__id">A2-14</span><span><span class="lesson__title">Даты</span><span class="lesson__note">порядковые числительные, даты и месяцы в родительном падеже: piątego maja</span></span><span class="lesson__topic">праздники и запись к врачу</span></li>
+          <li class="lesson" data-row style="--r:14"><span class="lesson__id">A2-15</span><span><span class="lesson__title">Повторение A2</span><span class="lesson__note">повторение уровня A2: прошедшее и будущее время, вид глагола, падежи</span></span><span class="lesson__topic">путешествие</span></li>
+        </ol>
+      </div>
+      <div class="level" id="lvl-B1" role="tabpanel" aria-labelledby="tab-B1">
+        <h3 class="level__name">B1, средний</h3>
+        <ol class="bands">
+          <li class="lesson" data-row style="--r:0"><span class="lesson__id">B1-01</span><span><span class="lesson__title">Если бы…</span><span class="lesson__note">условное наклонение (tryb przypuszczający): zrobiłbym, gdybym miał</span></span><span class="lesson__topic">мечты и советы</span></li>
+          <li class="lesson" data-row style="--r:1"><span class="lesson__id">B1-02</span><span><span class="lesson__title">Что, чтобы, который</span><span class="lesson__note">сложные предложения с że, żeby, który</span></span><span class="lesson__topic">мнения и желания</span></li>
+          <li class="lesson" data-row style="--r:2"><span class="lesson__id">B1-03</span><span><span class="lesson__title">Можно и нужно</span><span class="lesson__note">безличные формы: można, trzeba, warto, się mówi, -no/-to (zrobiono)</span></span><span class="lesson__topic">правила и обычаи</span></li>
+          <li class="lesson" data-row style="--r:3"><span class="lesson__id">B1-04</span><span><span class="lesson__title">Делая и сделав</span><span class="lesson__note">деепричастия -ąc и -wszy, причастия -ący</span></span><span class="lesson__topic">описание действий</span></li>
+          <li class="lesson" data-row style="--r:4"><span class="lesson__id">B1-05</span><span><span class="lesson__title">Было сделано</span><span class="lesson__note">страдательный залог: jest zrobiony, został zbudowany</span></span><span class="lesson__topic">новости и события</span></li>
+          <li class="lesson" data-row style="--r:5"><span class="lesson__id">B1-06</span><span><span class="lesson__title">Он сказал, что…</span><span class="lesson__note">косвенная речь и согласование времён (его в польском нет)</span></span><span class="lesson__topic">пересказ разговора</span></li>
+          <li class="lesson" data-row style="--r:6"><span class="lesson__id">B1-07</span><span><span class="lesson__title">Приставки</span><span class="lesson__note">глаголы движения с приставками: przyjść, wyjść, wejść, przejść, dojść</span></span><span class="lesson__topic">поездки и перемещения</span></li>
+          <li class="lesson" data-row style="--r:7"><span class="lesson__id">B1-08</span><span><span class="lesson__title">Чтение, письмо</span><span class="lesson__note">отглагольные существительные на -anie/-enie/-cie</span></span><span class="lesson__topic">работа и обязанности</span></li>
+          <li class="lesson" data-row style="--r:8"><span class="lesson__id">B1-09</span><span><span class="lesson__title">Двое детей</span><span class="lesson__note">собирательные числительные (dwoje, troje), склонение числительных</span></span><span class="lesson__topic">семья и дети</span></li>
+          <li class="lesson" data-row style="--r:9"><span class="lesson__id">B1-10</span><span><span class="lesson__title">По-моему</span><span class="lesson__note">выражение мнения и аргументация: moim zdaniem, z jednej strony, natomiast</span></span><span class="lesson__topic">дискуссия</span></li>
+          <li class="lesson" data-row style="--r:10"><span class="lesson__id">B1-11</span><span><span class="lesson__title">Живая речь</span><span class="lesson__note">разговорные выражения и фразеологизмы</span></span><span class="lesson__topic">разговор с поляками</span></li>
+          <li class="lesson" data-row style="--r:11"><span class="lesson__id">B1-12</span><span><span class="lesson__title">Ложные друзья</span><span class="lesson__note">ложные друзья переводчика для русскоговорящих: uroda (красота), sklep (магазин), dywan (ковёр), pytać (спрашивать), dworzec (вокзал), pukać (стучать)</span></span><span class="lesson__topic">типичные ошибки</span></li>
+          <li class="lesson" data-row style="--r:12"><span class="lesson__id">B1-13</span><span><span class="lesson__title">Деловое письмо</span><span class="lesson__note">официальный стиль: Szanowny Panie, uprzejmie proszę, z poważaniem</span></span><span class="lesson__topic">офис, email и документы</span></li>
+          <li class="lesson" data-row style="--r:13"><span class="lesson__id">B1-14</span><span><span class="lesson__title">Жизнь в Польше</span><span class="lesson__note">лексика учреждений и формулировки просьб</span></span><span class="lesson__topic">банк, urząd, karta pobytu, аренда</span></li>
+          <li class="lesson" data-row style="--r:14"><span class="lesson__id">B1-15</span><span><span class="lesson__title">Повторение B1</span><span class="lesson__note">повторение уровня B1: условное наклонение, сложные предложения, залог</span></span><span class="lesson__topic">свободный разговор о жизни</span></li>
+        </ol>
+      </div>
+      <div class="level" id="lvl-B2" role="tabpanel" aria-labelledby="tab-B2">
+        <h3 class="level__name">B2, выше среднего</h3>
+        <ol class="bands">
+          <li class="lesson" data-row style="--r:0"><span class="lesson__id">B2-01</span><span><span class="lesson__title">Оттенки чувств</span><span class="lesson__note">синонимы и оттенки значения: zadowolony / szczęśliwy / zachwycony, smutny / przygnębiony / załamany</span></span><span class="lesson__topic">характер и эмоции</span></li>
+          <li class="lesson" data-row style="--r:1"><span class="lesson__id">B2-02</span><span><span class="lesson__title">Принять решение</span><span class="lesson__note">устойчивые сочетания (kolokacje) с podjąć, wziąć, mieć, ponieść: podjąć decyzję, ponieść konsekwencje</span></span><span class="lesson__topic">работа и решения</span></li>
+          <li class="lesson" data-row style="--r:2"><span class="lesson__id">B2-03</span><span><span class="lesson__title">Приставки меняют смысл</span><span class="lesson__note">словообразование глаголов с приставками od-, roz-, prze-, wy-, za-, po-: pisać → odpisać, rozpisać, przepisać</span></span><span class="lesson__topic">изменения и перемены</span></li>
+          <li class="lesson" data-row style="--r:3"><span class="lesson__id">B2-04</span><span><span class="lesson__title">Из слова — слово</span><span class="lesson__note">словообразование существительных и прилагательных: -ość, -stwo, -nik, -ca, -alny, -owy</span></span><span class="lesson__topic">общество и люди</span></li>
+          <li class="lesson" data-row style="--r:4"><span class="lesson__id">B2-05</span><span><span class="lesson__title">Голова на плечах</span><span class="lesson__note">идиомы с частями тела: mieć głowę na karku, trzymać język za zębami, mieć coś na końcu języka</span></span><span class="lesson__topic">человек и поведение</span></li>
+          <li class="lesson" data-row style="--r:5"><span class="lesson__id">B2-06</span><span><span class="lesson__title">Как сыр в масле</span><span class="lesson__note">фразеологизмы о еде и животных: jak pączek w maśle, wilk syty i owca cała, nie mój cyrk, nie moje małpy</span></span><span class="lesson__topic">живая разговорная речь</span></li>
+          <li class="lesson" data-row style="--r:6"><span class="lesson__id">B2-07</span><span><span class="lesson__title">Новости</span><span class="lesson__note">лексика СМИ: wywiad, nagłówek, doniesienia, według źródeł, sprostować</span></span><span class="lesson__topic">медиа и политика</span></li>
+          <li class="lesson" data-row style="--r:7"><span class="lesson__id">B2-08</span><span><span class="lesson__title">Деньги</span><span class="lesson__note">лексика экономики и финансов: kredyt, rata, oprocentowanie, inflacja, oszczędności</span></span><span class="lesson__topic">экономика и личные финансы</span></li>
+          <li class="lesson" data-row style="--r:8"><span class="lesson__id">B2-09</span><span><span class="lesson__title">Планета</span><span class="lesson__note">лексика экологии: zmiany klimatu, odnawialne źródła energii, segregacja śmieci, ślad węglowy</span></span><span class="lesson__topic">экология</span></li>
+          <li class="lesson" data-row style="--r:9"><span class="lesson__id">B2-10</span><span><span class="lesson__title">У врача подробно</span><span class="lesson__note">медицинская лексика: skierowanie, zwolnienie lekarskie, objawy, badania, recepta</span></span><span class="lesson__topic">здоровье и медицина</span></li>
+          <li class="lesson" data-row style="--r:10"><span class="lesson__id">B2-11</span><span><span class="lesson__title">Цифровой мир</span><span class="lesson__note">лексика технологий: aplikacja, aktualizacja, hasło, zalogować się, dane osobowe</span></span><span class="lesson__topic">технологии и интернет</span></li>
+          <li class="lesson" data-row style="--r:11"><span class="lesson__id">B2-12</span><span><span class="lesson__title">Договор</span><span class="lesson__note">юридическая лексика: umowa, wypowiedzenie, okres próbny, aneks, podpisać</span></span><span class="lesson__topic">право, работа и аренда</span></li>
+          <li class="lesson" data-row style="--r:12"><span class="lesson__id">B2-13</span><span><span class="lesson__title">Официально или по-простому</span><span class="lesson__note">регистр речи: формальные и разговорные синонимы (otrzymać / dostać, udać się / pójść, posiłek / jedzenie)</span></span><span class="lesson__topic">стиль общения</span></li>
+          <li class="lesson" data-row style="--r:13"><span class="lesson__id">B2-14</span><span><span class="lesson__title">Связать мысли</span><span class="lesson__note">слова-связки для текста и речи: ponadto, niemniej jednak, w związku z tym, z kolei, mianowicie</span></span><span class="lesson__topic">эссе и аргументация</span></li>
+          <li class="lesson" data-row style="--r:14"><span class="lesson__id">B2-15</span><span><span class="lesson__title">Повторение B2</span><span class="lesson__note">повторение лексики B2: синонимы, сочетания, словообразование, идиомы</span></span><span class="lesson__topic">дискуссия на свободную тему</span></li>
+        </ol>
+      </div>
+      <div class="level" id="lvl-C1" role="tabpanel" aria-labelledby="tab-C1">
+        <h3 class="level__name">C1, продвинутый</h3>
+        <ol class="bands">
+          <li class="lesson" data-row style="--r:0"><span class="lesson__id">C1-01</span><span><span class="lesson__title">Похожие, но разные</span><span class="lesson__note">паронимы и многозначные слова: efektywny / efektowny, pokój (комната / мир), zamek (замок / застёжка), zakład (пари / предприятие)</span></span><span class="lesson__topic">точность выражения</span></li>
+          <li class="lesson" data-row style="--r:1"><span class="lesson__id">C1-02</span><span><span class="lesson__title">Сленг</span><span class="lesson__note">разговорный и молодёжный язык: ogarnąć, spoko, siema, czaić, beka</span></span><span class="lesson__topic">общение с молодёжью</span></li>
+          <li class="lesson" data-row style="--r:2"><span class="lesson__id">C1-03</span><span><span class="lesson__title">Пословицы</span><span class="lesson__note">польские пословицы и их русские соответствия: Gdzie kucharek sześć, tam nie ma co jeść</span></span><span class="lesson__topic">народная мудрость</span></li>
+          <li class="lesson" data-row style="--r:3"><span class="lesson__id">C1-04</span><span><span class="lesson__title">Научный стиль</span><span class="lesson__note">академическая лексика: hipoteza, wniosek, badanie, analiza, przesłanka</span></span><span class="lesson__topic">учёба и наука</span></li>
+          <li class="lesson" data-row style="--r:4"><span class="lesson__id">C1-05</span><span><span class="lesson__title">Переговоры</span><span class="lesson__note">деловая лексика: negocjować, ustępstwo, warunki, oferta, kompromis</span></span><span class="lesson__topic">бизнес</span></li>
+          <li class="lesson" data-row style="--r:5"><span class="lesson__id">C1-06</span><span><span class="lesson__title">Культура</span><span class="lesson__note">лексика искусства: wystawa, recenzja, przedstawienie, dzieło, twórca</span></span><span class="lesson__topic">культура и искусство</span></li>
+          <li class="lesson" data-row style="--r:6"><span class="lesson__id">C1-07</span><span><span class="lesson__title">Отношения</span><span class="lesson__note">лексика психологии: zaufanie, granice, empatia, wypalenie, poczucie własnej wartości</span></span><span class="lesson__topic">психология и отношения</span></li>
+          <li class="lesson" data-row style="--r:7"><span class="lesson__id">C1-08</span><span><span class="lesson__title">Тонкости глаголов</span><span class="lesson__note">глаголы с близким значением: mówić / rozmawiać / opowiadać / gadać, patrzeć / oglądać / widzieć</span></span><span class="lesson__topic">точный выбор слова</span></li>
+          <li class="lesson" data-row style="--r:8"><span class="lesson__id">C1-09</span><span><span class="lesson__title">Литературный язык</span><span class="lesson__note">книжная и устаревшая лексика: albowiem, wszelako, niebawem, ongiś</span></span><span class="lesson__topic">литература</span></li>
+          <li class="lesson" data-row style="--r:9"><span class="lesson__id">C1-10</span><span><span class="lesson__title">Повторение C1</span><span class="lesson__note">повторение лексики C1: паронимы, пословицы, стили речи</span></span><span class="lesson__topic">свободная дискуссия</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <p class="program__foot">На уровнях A1–B1 учишь грамматику: правило, слова, диалог и&nbsp;задания. На&nbsp;B2 и&nbsp;C1 уроки на&nbsp;словарный запас: синонимы, устойчивые сочетания, идиомы. Урок бот составляет при первом открытии, проверяет и&nbsp;сохраняет для всех.</p>
+</section>
+
+<!-- 6. Возможности: меню бота, цены в XP -->
+<section class="menu wrap grid" id="menu" aria-labelledby="menu-h">
+  <div class="menu__sheet" data-reveal>
+    <h2 id="menu-h">Меню бота</h2>
+    <p class="menu__sub">Всё бесплатно. За дела начисляется опыт, цель дня: 50&nbsp;XP.</p>
+    <table>
+      <caption class="sr-only">Режимы бота и опыт за них</caption>
+      <tbody>
+        <tr><th scope="rowgroup" colspan="3">Учить</th></tr>
+        <tr><td class="name">Урок дня</td><td class="dots"></td><td class="val">+30 XP</td><td class="desc">следующий урок программы</td></tr>
+        <tr><td class="name">Новые слова</td><td class="dots"></td><td class="val">по 5</td><td class="desc">5 слов с примером и произношением, сразу в карточки</td></tr>
+        <tr><td class="name">Упражнение</td><td class="dots"></td><td class="val">+10 XP</td><td class="desc">перевод, падежи, времена; нейросеть проверит и объяснит ошибки</td></tr>
+        <tr><td class="name">Тест уровня</td><td class="dots"></td><td class="val">+20 XP</td><td class="desc">16 вопросов, уровни A1–B2</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" colspan="3">Повторять</th></tr>
+        <tr><td class="name">Карточки</td><td class="dots"></td><td class="val">+5 XP</td><td class="desc">повторение по интервалам</td></tr>
+        <tr><td class="name">На слух</td><td class="dots"></td><td class="val">+5 XP</td><td class="desc">послушай предложение и впиши слово</td></tr>
+        <tr><td class="name">История</td><td class="dots"></td><td class="val">+10 XP</td><td class="desc">короткий рассказ с твоими словами, с озвучкой и переводом</td></tr>
+        <tr><td class="name">Ошибки</td><td class="dots"></td><td class="val">+10 XP</td><td class="desc">задания, где ты ошибся, возвращаются</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" colspan="3">Говорить</th></tr>
+        <tr><td class="name">Разговор</td><td class="dots"></td><td class="val">текстом</td><td class="desc">пиши по-польски, бот отвечает и исправляет</td></tr>
+        <tr><td class="name">Голосом</td><td class="dots"></td><td class="val">до 90 с</td><td class="desc">присылай голосовые, бот отвечает озвучкой</td></tr>
+        <tr><td class="name">Перевод с разбором</td><td class="dots"></td><td class="val">ru ⇄ pl</td><td class="desc">фраза на русском или польском</td></tr>
+        <tr><td class="name">Произношение</td><td class="dots"></td><td class="val">у слов</td><td class="desc">кнопка «послушать» у слов и карточек</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="menu__aside" aria-label="Примеры заданий">
+    <img src="assets/task-a1-08.png" width="1080" height="638" loading="lazy" decoding="async" data-reveal alt="Карточка задания 3 из 3 к уроку A1-08: перевести на польский «Мне, пожалуйста, хлеб и кофе», слова-помощники poproszę, chleb, kawa.">
+    <p class="caption" data-reveal style="--i:1">Так выглядит задание: текст крупно и&nbsp;слова-помощники. Ответ пишешь сообщением, нейросеть проверяет.</p>
+    <img src="assets/task-a2-01.png" width="1080" height="638" loading="lazy" decoding="async" data-reveal style="--i:2" alt="Карточка задания к уроку A2-01: поставить глагол iść в прошедшее время в предложении «Wczoraj ___ do urzędu».">
+  </aside>
+</section>
+
+<!-- 7. Как начать -->
+<section class="start wrap grid on-paper" id="start" aria-labelledby="start-h">
+  <p class="start__text" data-reveal>Бот бесплатный. Нужен только Telegram, на&nbsp;телефоне или компьютере.</p>
+  <div class="start__card" data-reveal style="--i:1">
+    <h2 id="start-h">Как начать</h2>
+    <ol class="steps">
+      <li>Открой @czarnakisabot и&nbsp;отправь /start.</li>
+      <li>Выбери уровень или пройди тест.</li>
+      <li>Нажми «Урок дня», и&nbsp;бот пришлёт первый урок.</li>
+    </ol>
+    <a class="button button--pink" href="https://t.me/czarnakisabot">Открыть в&nbsp;Telegram</a>
+  </div>
+</section>
+
+<!-- 8. Вопросы -->
+<section class="faq wrap grid" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h" data-reveal>Частые вопросы</h2>
+  <div class="cards">
+    <details class="card" name="faq" open style="--i:0" data-c="1">
+      <summary><span class="card__shape" aria-hidden="true"></span><span class="card__tab">Цена</span><span class="card__q">Это правда бесплатно?</span></summary>
+      <div class="card__a"><p>Да. Без подписки и&nbsp;оплаты внутри. Чтобы бот работал для всех, у&nbsp;каждого ученика есть дневной лимит запросов к&nbsp;нейросети.</p></div>
+    </details>
+    <details class="card" name="faq" style="--i:1" data-c="2">
+      <summary><span class="card__shape" aria-hidden="true"></span><span class="card__tab">С нуля</span><span class="card__q">Я совсем не знаю польский. Подойдёт?</span></summary>
+      <div class="card__a"><p>Да, программа начинается с&nbsp;алфавита и&nbsp;произношения. Если что-то уже знаешь, пройди тест: он проверяет уровни A1–B2, и&nbsp;бот начнёт с&nbsp;нужного урока.</p></div>
+    </details>
+    <details class="card" name="faq" style="--i:2" data-c="3">
+      <summary><span class="card__shape" aria-hidden="true"></span><span class="card__tab">Голос</span><span class="card__q">Можно заниматься голосом?</span></summary>
+      <div class="card__a"><p>Да. В&nbsp;режиме «Голосом» присылай голосовые по-польски до&nbsp;90 секунд: бот поймёт, ответит озвучкой, исправит ошибки и&nbsp;подскажет с&nbsp;произношением. У&nbsp;слов и&nbsp;карточек есть кнопка «послушать».</p></div>
+    </details>
+    <details class="card" name="faq" style="--i:3" data-c="1">
+      <summary><span class="card__shape" aria-hidden="true"></span><span class="card__tab">Уведомления</span><span class="card__q">Бот не будет надоедать?</span></summary>
+      <div class="card__a"><p>Слова для повторения приходят в&nbsp;9, 12, 15, 18 и&nbsp;21 час, напоминание про урок в&nbsp;17:00. С&nbsp;22:00 до&nbsp;7:00 бот молчит. Напоминания выключаются в&nbsp;настройках бота.</p></div>
+    </details>
+    <details class="card" name="faq" style="--i:4" data-c="2">
+      <summary><span class="card__shape" aria-hidden="true"></span><span class="card__tab">Экзамен</span><span class="card__q">Это подготовка к&nbsp;экзамену или Карте поляка?</span></summary>
+      <div class="card__a"><p>Отдельной подготовки к&nbsp;экзамену или собеседованию нет. Это ежедневная практика: грамматика A1–B1, словарный запас B2–C1, разговор и&nbsp;повторение. Есть уроки про жизнь в&nbsp;Польше: urząd, karta pobytu, банк, аренда, договор.</p></div>
+    </details>
+    <details class="card" name="faq" style="--i:5" data-c="3">
+      <summary><span class="card__shape" aria-hidden="true"></span><span class="card__tab">Данные</span><span class="card__q">Что бот знает обо&nbsp;мне?</span></summary>
+      <div class="card__a"><p>Имя из&nbsp;профиля Telegram, уровень, прогресс, слова в&nbsp;карточках и&nbsp;настройки. Твои ответы и&nbsp;голосовые бот отправляет нейросети Gemini, чтобы проверить и&nbsp;ответить. Данные нужны только для работы бота.</p></div>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<!-- 9. Подвал: оборот открытки -->
+<footer class="foot wrap grid">
+  <div class="postcard">
+    <div class="postcard__msg">
+      <h2 lang="pl">Do zobaczenia, Kisa!</h2>
+      <p>Бот бесплатный, данные&nbsp;— только для работы бота.</p>
+      <p>Пиши ему когда удобно, а&nbsp;в&nbsp;17:00 он напишет тебе сам.</p>
+      <a class="button" href="https://t.me/czarnakisabot">Открыть в&nbsp;Telegram</a>
+    </div>
+    <div class="postcard__addr">
+      <figure class="stamp"><img src="assets/ciekawy-szyld-sklep-miesny-panoramio.jpg" width="1064" height="1600" loading="lazy" decoding="async" alt="Угловой дом с башенкой во Вроцлаве, внизу зелёная вывеска «Sklep mięsny»."></figure>
+      <nav class="addr" aria-label="Ссылки">
+        <a href="https://t.me/czarnakisabot">t.me/czarnakisabot</a>
+        <a href="#test">Тест уровня</a>
+        <a href="#program">Программа</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+    </div>
+    <div class="imprint">
+      <p>PLkisaBot, 2026. Листы уроков и&nbsp;задания на&nbsp;этой странице нарисовал сам бот.</p>
+      <p class="credits">Фото и видео: <a href="https://commons.wikimedia.org/w/index.php?curid=116610063">«Dawny sklep z odzieżą w Niwiskach, szyld»</a>, Patryk Duszkiewicz, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Tram_in_Warsaw,_Pesa_120N_on_line_15.webm">«Tram in Warsaw, Pesa 120N on line 15»</a>, Kevin.B, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=53639772">«Ciekawy szyld „sklep mięsny”»</a>, Piotr Kubowicz, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; всё через Wikimedia Commons.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
