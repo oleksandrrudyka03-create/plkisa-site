@@ -2,7 +2,10 @@
 
 Одностраничный сайт бесплатного Telegram-бота @czarnakisabot (польский для русскоязычных, 70 уроков A1–C1). Общие правила — в `D:\Projects\CLAUDE.md`, код бота — `D:\Projects\bots\plkisa`.
 
-- Адрес: ещё не опубликован.
+- Адрес: https://oleksandrrudyka03-create.github.io/plkisa-site/ (GitHub Pages, бесплатно, свой домен не нужен — решение владельца 18.10.2026).
+- Репозиторий `plkisa-site` — **публичный** (иначе Pages не бесплатный): сюда ничего секретного, никаких `.env`, ID и данных учеников. Коммиты идут с адреса GitHub noreply (`git config user.email` этой папки), чтобы не светить почту.
+- Публикация: `git push` в `main` — через минуту-две GitHub Pages обновит сайт сам (`.nojekyll`: файлы отдаются как есть, без Jekyll). Статус сборки: `gh api repos/oleksandrrudyka03-create/plkisa-site/pages/builds/latest`.
+- Адрес сайта прописан полностью в `index.html`: `canonical`, `og:url`, `og:image`, `twitter:image`. Сменишь адрес — поменяй и там, иначе превью ссылки сломается.
 - Сделан скиллами `landing-kit`, Taste Skill (`design-taste-frontend`) и `frontend-design` 17.10.2026, до 18.10 лежал в `D:\Projects\promo\landing`.
 
 ## Файлы
