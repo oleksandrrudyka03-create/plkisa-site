@@ -7,7 +7,7 @@
 - Публикация: `git push` в `main` — через минуту-две GitHub Pages обновит сайт сам (`.nojekyll`: файлы отдаются как есть, без Jekyll). Статус сборки: `gh api repos/oleksandrrudyka03-create/plkisa-site/pages/builds/latest`.
 - Адрес сайта прописан полностью в `index.html`: `canonical`, `og:url`, `og:image`, `twitter:image`. Сменишь адрес — поменяй и там, иначе превью ссылки сломается.
 - Сделан скиллами `landing-kit`, Taste Skill (`design-taste-frontend`) и `frontend-design` 17.10.2026, до 18.10 лежал в `D:\Projects\promo\landing`.
-- Что осталось несделанным и решения владельца — `ЗАПИСКА.md`.
+- Что осталось несделанным и решения владельца — `ИСТОРИЯ.md`.
 
 ## Файлы
 - `index.html`, `styles.css`, `script.js` — сайт без сборки, правится прямо в файлах.
