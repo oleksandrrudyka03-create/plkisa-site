@@ -7,6 +7,7 @@
 - Публикация: `git push` в `main` — через минуту-две GitHub Pages обновит сайт сам (`.nojekyll`: файлы отдаются как есть, без Jekyll). Статус сборки: `gh api repos/oleksandrrudyka03-create/plkisa-site/pages/builds/latest`.
 - Адрес сайта прописан полностью в `index.html`: `canonical`, `og:url`, `og:image`, `twitter:image`. Сменишь адрес — поменяй и там, иначе превью ссылки сломается.
 - Сделан скиллами `landing-kit`, Taste Skill (`design-taste-frontend`) и `frontend-design` 17.10.2026, до 18.10 лежал в `D:\Projects\promo\landing`.
+- **С 09.12.2026 набор закрыт** (владелец): пять кнопок «Открыть в Telegram» заменены на неактивные «Набор закрыт» (класс `.is-closed`), в первом экране и в «Как начать» — строка «Набор временно закрыт…». Откроет бота снова — откатить этот коммит (`git revert`).
 - Что осталось несделанным и решения владельца — `ИСТОРИЯ.md`.
 
 ## Файлы

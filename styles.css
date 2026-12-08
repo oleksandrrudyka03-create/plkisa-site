@@ -60,6 +60,8 @@ p { text-wrap: pretty; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: 0 1.75rem; background: var(--navy); color: var(--pink); font-family: var(--font-text); font-weight: 700; font-size: var(--step-body); text-decoration: none; white-space: nowrap; transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease, color var(--t-hover) ease; }
 .button--pink { background: var(--pink); color: var(--navy); }
 .button:active { transform: scale(0.97); }
+/* набор закрыт (09.12.2026): кнопки входа в бота неактивны; вернуть — откатить этот коммит */
+.is-closed { filter: grayscale(1) opacity(0.55); pointer-events: none; cursor: default; }
 .link { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.22em; text-decoration-thickness: 0.08em; transition: text-decoration-color var(--t-hover) ease; }
 @media (hover: hover) and (pointer: fine) {
   .button:hover { background: #0e1328; }
